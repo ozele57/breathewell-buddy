@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Nunito+Sans:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal-50:   #E0F7F3;
+  --teal-100:  #B2EBE0;
+  --teal-300:  #4DD0BE;
+  --teal-500:  #14B8A6;
+  --teal-600:  #0D9488;
+  --teal-700:  #0F766E;
+
+  --sky-50:    #E0F2FE;
+  --sky-400:   #38BDF8;
+  --sky-600:   #0284C7;
+
+  --violet-50: #F5F3FF;
+  --violet-400:#8B5CF6;
+  --violet-600:#7C3AED;
+
+  --rose-50:   #FFF1F2;
+  --rose-400:  #FB7185;
+  --rose-600:  #E11D48;
+  --rose-700:  #BE123C;
+
+  --amber-50:  #FFFBEB;
+  --amber-400: #FBBF24;
+  --amber-600: #D97706;
+  --amber-800: #92400E;
+
+  --green-50:  #F0FDF4;
+  --green-400: #4ADE80;
+  --green-600: #16A34A;
+  --green-700: #15803D;
+
+  /* legacy aliases kept so old modules still compile */
+  --green-100: #BBF7D0;
+  --green-500: #22C55E;
+  --green-700: #15803D;
+  --green-900: #14532D;
+  --blue-50:   #EFF6FF;
+  --blue-500:  #3B82F6;
+  --blue-700:  #1D4ED8;
+  --blue-900:  #1E3A5F;
+  --red-50:    #FFF1F2;
+  --red-500:   #F43F5E;
+  --red-700:   #BE123C;
+  --red-900:   #4C0519;
+  --purple-50: #F5F3FF;
+  --purple-500:#8B5CF6;
+  --purple-700:#6D28D9;
+  --purple-900:#2E1065;
+
+  --gray-50:  #F9FAFB;
+  --gray-100: #F3F4F6;
+  --gray-200: #E5E7EB;
+  --gray-300: #D1D5DB;
+  --gray-400: #9CA3AF;
+  --gray-500: #6B7280;
+  --gray-600: #4B5563;
+  --gray-700: #374151;
+  --gray-800: #1F2937;
+  --gray-900: #111827;
+
+  --text-primary:   #1B1F2A;
+  --text-secondary: #4B5563;
+  --text-muted:     #9CA3AF;
+  --border:         #E5E7EB;
+  --border-strong:  #D1D5DB;
+  --bg-page:        #F0FBF9;
+  --bg-card:        #FFFFFF;
+  --bg-secondary:   #F3F4F6;
+
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+
+  --shadow-sm:  0 2px 8px rgba(20,184,166,0.08), 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md:  0 8px 24px rgba(20,184,166,0.10), 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-card:0 4px 20px rgba(0,0,0,0.07);
+
+  --font-sans: 'Nunito', 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  --gradient-brand: linear-gradient(135deg, #0D9488 0%, #0284C7 50%, #7C3AED 100%);
+  --gradient-hero:  linear-gradient(160deg, #0F766E 0%, #0D9488 40%, #059669 100%);
+  --gradient-card:  linear-gradient(135deg, #E0F7F3 0%, #E0F2FE 100%);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: var(--font-sans); cursor: pointer; }
+input, select, textarea { font-family: var(--font-sans); font-size: 14px; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--teal-100); border-radius: 4px; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-ring {
+  0%  { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(20,184,166,0.4); }
+  70% { transform: scale(1);    box-shadow: 0 0 0 10px rgba(20,184,166,0); }
+  100%{ transform: scale(0.95); box-shadow: 0 0 0 0  rgba(20,184,166,0); }
+}
+
+/* ── Enhanced global keyframes ─────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes ripple {
+  from { transform: scale(0); opacity: 0.4; }
+  to   { transform: scale(2.5); opacity: 0; }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position:  200% center; }
+}
+
+/* Staggered children animation utility */
+.stagger-children > * {
+  animation: fadeInUp 0.4s cubic-bezier(0.22,1,0.36,1) both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.20s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.30s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
